@@ -1,0 +1,6 @@
+{
+  "name": "STEP-N-RISE Dance Academy",
+  "description": "Official dance academy website for STEP-N-RISE led by instructor Yogesh Adsule. Feel the beat, own the floor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,563 @@
+@import "tailwindcss";
+@source not "./three";
+@source not "./components/AtmosphericCanvas.tsx";
+@source not "./components/BrandLogoIntro.tsx";
+@source not "./components/CinematicCursorLight.tsx";
+@source not "./components/CinematicWorldBackdrop.tsx";
+@source not "./components/EditorialContactFooter.tsx";
+@source not "./components/EditorialHero.tsx";
+@source not "./components/EditorialNavbar.tsx";
+@source not "./components/MembershipPlans.tsx";
+@source not "./components/ProgramsShowcase.tsx";
+@source not "./components/ScrollProgressBar.tsx";
+@source not "./components/StudiosAndInstructors.tsx";
+
+@theme {
+  --font-display: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --color-studio-deep: #130726;
+  --color-studio-dark: #190A30;
+  --color-studio-panel: #24103D;
+  --color-studio-purple: #963BFF;
+  --color-studio-lavender: #C18AFF;
+  --color-studio-magenta: #D34CFF;
+}
+
+@layer base {
+  html {
+    background-color: #130726;
+    color: #ffffff;
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #130726;
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Signature Purple Stage Section Gradients */
+.bg-section-hero {
+  background:
+    radial-gradient(ellipse 68% 58% at 72% 40%, rgba(167, 107, 255, 0.28) 0%, rgba(82, 32, 128, 0.14) 48%, transparent 74%),
+    radial-gradient(ellipse 52% 48% at 16% 68%, rgba(211, 76, 255, 0.2) 0%, transparent 72%),
+    linear-gradient(180deg, #16082C 0%, #1E0B38 55%, #190A30 100%);
+}
+
+.bg-section-about {
+  background:
+    radial-gradient(ellipse 60% 50% at 18% 35%, rgba(150, 59, 255, 0.18) 0%, transparent 70%),
+    linear-gradient(180deg, #190A30 0%, #210D3B 50%, #190A30 100%);
+}
+
+.bg-section-classes {
+  background:
+    radial-gradient(ellipse 65% 48% at 82% 22%, rgba(211, 76, 255, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 58% 48% at 16% 78%, rgba(150, 59, 255, 0.2) 0%, transparent 70%),
+    linear-gradient(180deg, #190A30 0%, #130726 48%, #1C0A34 100%);
+}
+
+.bg-section-instructor {
+  background:
+    radial-gradient(ellipse 62% 52% at 50% 42%, rgba(167, 107, 255, 0.22) 0%, transparent 70%),
+    linear-gradient(180deg, #1C0A34 0%, #230E3F 52%, #190A30 100%);
+}
+
+.bg-section-schedule-wrap {
+  background:
+    radial-gradient(ellipse 60% 50% at 30% 40%, rgba(167, 107, 255, 0.2) 0%, transparent 72%),
+    linear-gradient(180deg, #190A30 0%, #16082B 50%, #1D0C36 100%);
+}
+
+.bg-section-gallery {
+  background:
+    radial-gradient(ellipse 62% 54% at 75% 32%, rgba(211, 76, 255, 0.18) 0%, transparent 72%),
+    linear-gradient(180deg, #1D0C36 0%, #150729 55%, #1A0A31 100%);
+}
+
+.bg-section-join {
+  background:
+    radial-gradient(ellipse 64% 52% at 30% 50%, rgba(150, 59, 255, 0.22) 0%, transparent 70%),
+    linear-gradient(180deg, #1A0A31 0%, #220D3D 50%, #190A30 100%);
+}
+
+.bg-section-contact {
+  background:
+    radial-gradient(ellipse 64% 52% at 80% 35%, rgba(167, 107, 255, 0.2) 0%, transparent 72%),
+    linear-gradient(180deg, #190A30 0%, #140628 100%);
+}
+
+/* Signature Purple Studio Cards (lighter blur on mobile for silky low-end Android scrolling) */
+.studio-card {
+  background: linear-gradient(
+    145deg,
+    rgba(42, 18, 74, 0.88) 0%,
+    rgba(25, 10, 48, 0.94) 100%
+  );
+  border: 1px solid rgba(167, 107, 255, 0.3);
+  box-shadow:
+    0 20px 52px rgba(10, 4, 22, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@media (min-width: 768px) {
+  .studio-card {
+    background: linear-gradient(
+      145deg,
+      rgba(42, 18, 74, 0.82) 0%,
+      rgba(25, 10, 48, 0.9) 100%
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+.section-contain {
+  contain: layout style;
+}
+
+.anim-paused {
+  animation-play-state: paused !important;
+}
+
+.studio-map-grid {
+  background-image:
+    linear-gradient(rgba(167, 107, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 107, 255, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Purple CTA Buttons */
+.btn-primary-purple {
+  background: linear-gradient(135deg, #963BFF 0%, #C14EFF 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 28px rgba(150, 59, 255, 0.38);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    filter 220ms ease;
+}
+
+.btn-primary-purple:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 36px rgba(193, 78, 255, 0.48);
+}
+
+.btn-secondary-purple {
+  background: rgba(36, 16, 61, 0.72);
+  color: #f0e3ff;
+  border: 1px solid rgba(167, 107, 255, 0.48);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.btn-secondary-purple:hover {
+  transform: translateY(-2px);
+  background: rgba(82, 32, 128, 0.72);
+  border-color: #d34cff;
+  color: #ffffff;
+}
+
+/* Smooth Scroll Reveal Animations (GPU will-change released once settled) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal:not(.is-visible) {
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0ms;
+}
+
+/* Hero Stagger Entrance */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter-1 {
+  animation: heroRise 680ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+
+.hero-enter-2 {
+  animation: heroRise 740ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.hero-enter-3 {
+  animation: heroRise 780ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+
+.hero-enter-4 {
+  animation: heroRise 820ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both;
+}
+
+/* Ambient Bokeh Floating Orbs */
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(10px, -18px, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+.animate-float-subtle {
+  animation: floatSubtle 7.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-enter-1,
+  .hero-enter-2,
+  .hero-enter-3,
+  .hero-enter-4,
+  .animate-float-subtle {
+    animation: none;
+  }
+}
+
+/* Custom purple dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #10071F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 107, 255, 0.45);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(211, 76, 255, 0.75);
+}
+
+/* --------------------------------------------------------------------------
+ * Responsive Google Flow Intro Video Framing (Mobile / Tablet / Laptop / Desktop / Ultrawide)
+ * Source video aspect ratio: 16:9 (1280x720)
+ * -------------------------------------------------------------------------- */
+.intro-video-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #000000;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+/* Live full-bleed ambient chrome mirror (mobile, portrait tablet, ultrawide & compact landscape only).
+ * Hidden completely on standard desktop viewports where the video already fills 100%. */
+.intro-ambient-mirror {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+  filter: blur(16px) brightness(0.76) saturate(1.22);
+  transform: translate3d(0, 0, 0) scale(1.08);
+  will-change: opacity;
+}
+
+/* Default / Mobile Portrait & Narrow Tablets:
+ * Frame at 16 / 10.6 centered directly on STEP-N-RISE STUDIO
+ * (in final_og_super_hd.mp4 logo spans x=8.2%..76.8%, center=42.5% => object-position 1% at 16/10.6),
+ * leaving ~104px clean starfield margin on both sides and blending seamlessly into the live ambient mirror. */
+.intro-video-frame {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 78dvh;
+  aspect-ratio: 16 / 10.6;
+  overflow: hidden;
+  background-color: transparent;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000000 12%,
+    #000000 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000000 12%,
+    #000000 88%,
+    transparent 100%
+  );
+}
+
+.intro-video-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 1% 50%;
+}
+
+/* Hide heavy inner vignette & corner patch when portrait crop already blends seamlessly */
+.intro-frame-vignette {
+  display: none;
+}
+
+/* Subtle corner blend tied directly to the actual rendered video frame (active on full-width/contain desktop & landscape) */
+.intro-corner-mask {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: clamp(56px, 10%, 116px);
+  height: clamp(36px, 12%, 72px);
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 100% 100%,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.94) 50%,
+    rgba(0, 0, 0, 0) 82%
+  );
+}
+
+/* Portrait phones: seamless full-width centered logo reveal with zero hard edges or dead black voids */
+@media (max-width: 767px) and (orientation: portrait) {
+  .intro-video-frame {
+    width: 100%;
+    height: auto;
+    max-height: 78dvh;
+    aspect-ratio: 16 / 10.6;
+  }
+
+  .intro-video-media {
+    object-fit: cover;
+    object-position: 1% 50%;
+  }
+}
+
+/* Mobile landscape & compact tablets: fit height cleanly with live ambient glow filling the sides */
+@media (orientation: landscape) and (max-height: 560px) {
+  .intro-video-frame {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: transparent;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000000 8%,
+      #000000 92%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000000 8%,
+      #000000 92%,
+      transparent 100%
+    );
+  }
+
+  .intro-video-media {
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  .intro-corner-mask {
+    display: block;
+  }
+}
+
+/* Tablets in portrait (e.g. iPad 768x1024, 820x1180) & near-square portrait split screens:
+ * Seamless logo-centered 16/10.6 framing backed by live ambient violet/silver reflection. */
+@media (min-width: 640px) and (orientation: portrait) and (max-aspect-ratio: 15/10) {
+  .intro-video-frame {
+    width: 100%;
+    height: auto;
+    max-height: 78dvh;
+    aspect-ratio: 16 / 10.6;
+  }
+
+  .intro-video-media {
+    object-fit: cover;
+    object-position: 1% 50%;
+  }
+}
+
+/* Tablets in landscape (e.g. iPad 1024x768, 1180x820, aspect ratio 1.33–1.49):
+ * Keep exact natural 16:9 framing uncropped with live ambient mirror softly filling top/bottom. */
+@media (min-width: 640px) and (orientation: landscape) and (max-aspect-ratio: 15/10) {
+  .intro-video-frame {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: 100dvh;
+    aspect-ratio: 16 / 9;
+    background-color: transparent;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000000 10%,
+      #000000 90%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000000 10%,
+      #000000 90%,
+      transparent 100%
+    );
+  }
+
+  .intro-video-media {
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  .intro-corner-mask {
+    display: block;
+  }
+}
+
+/* Widescreen laptops & desktops (aspect ratio ~1.5 to 2.15):
+ * EXACT original theatrical full-bleed cover framing — untouched. */
+@media (min-width: 768px) and (min-aspect-ratio: 15/10) and (max-aspect-ratio: 215/100) {
+  .intro-video-overlay {
+    padding: 0;
+  }
+
+  .intro-ambient-mirror {
+    display: none;
+  }
+
+  .intro-video-frame {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: auto;
+    background-color: #000000;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .intro-video-media {
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .intro-frame-vignette,
+  .intro-corner-mask {
+    display: block;
+  }
+}
+
+/* Ultrawide monitors (> 21:9):
+ * Contain full 16:9 frame while softly filling side edges with the live ambient mirror. */
+@media (min-aspect-ratio: 216/100) {
+  .intro-video-frame {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: transparent;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000000 8%,
+      #000000 92%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000000 8%,
+      #000000 92%,
+      transparent 100%
+    );
+  }
+
+  .intro-video-media {
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  .intro-corner-mask {
+    display: block;
+  }
+}

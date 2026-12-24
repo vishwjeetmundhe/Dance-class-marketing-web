@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>STEP-N-RISE STUDIO | Dance &amp; Fitness Studio</title>
+    <meta
+      name="description"
+      content="STEP-N-RISE STUDIO — Dance, Fitness, Fun & Confidence. Led by Yogesh Adsule in Suway Nagar, Kolhapur."
+    />
+    <meta property="og:title" content="STEP-N-RISE STUDIO" />
+    <meta
+      property="og:description"
+      content="Dance, Fitness, Fun & Confidence. Led by Yogesh Adsule in Suway Nagar, Kolhapur."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#130726" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="preload"
+      as="video"
+      media="(max-width: 767px)"
+      href="/assets/aistudio/final_og_mobile.mp4"
+      type="video/mp4"
+    />
+    <link
+      rel="preload"
+      as="video"
+      media="(min-width: 768px)"
+      href="/assets/aistudio/final_og_super_hd.mp4"
+      type="video/mp4"
+    />
+    <script>
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+      if (window.location.hash) {
+        window.history.replaceState(
+          null,
+          '',
+          window.location.pathname + window.location.search
+        );
+      }
+      window.scrollTo(0, 0);
+    </script>
+  </head>
+  <body class="bg-black text-white antialiased selection:bg-[#963BFF]/45 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
