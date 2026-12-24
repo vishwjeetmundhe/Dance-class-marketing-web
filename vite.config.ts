@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/
+    base: '/Dance-class-marketing-web/',
     plugins: [
       react(),
       tailwindcss(),
