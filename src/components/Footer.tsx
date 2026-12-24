@@ -21,8 +21,8 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="relative z-10 border-t border-[#A76BFF]/30 bg-gradient-to-b from-[#1D0C36] to-[#10071F] py-10 sm:py-12">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-center sm:flex-row sm:px-8 sm:text-left lg:px-10">
+    <footer className="relative z-20 border-t border-[#A76BFF]/35 bg-gradient-to-b from-[#1D0C36] to-[#10071F] pt-10 pb-[calc(3.25rem+env(safe-area-inset-bottom,16px))] sm:py-12 sm:pb-[calc(3rem+env(safe-area-inset-bottom,0px))]">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3.5 px-4 text-center sm:flex-row sm:gap-6 sm:px-6 sm:text-left md:px-8 lg:px-10">
         <a
           href="#home"
           onClick={(e) => handleLinkClick(e, '#home')}
@@ -31,7 +31,7 @@ export function Footer({ onNavigate }: FooterProps) {
           {ACADEMY_CONFIG.fullTitle}
         </a>
 
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D7B6FF] sm:text-right">
+        <p className="block w-full text-center text-[12px] font-semibold uppercase tracking-[0.16em] text-[#EDE0FF] sm:w-auto sm:text-right sm:text-xs sm:tracking-[0.18em]">
           DEVELOPED BY VISHVAJIT MUNDHE
         </p>
       </div>

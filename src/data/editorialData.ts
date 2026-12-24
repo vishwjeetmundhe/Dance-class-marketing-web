@@ -47,7 +47,7 @@ export const STUDIO_INFO = {
   tagline: 'Movement as art. Elevation as lifestyle.',
   est: 'EST. 2024',
   leadInstructor: 'Yogesh Adsule',
-  leadInstructorImage: '/assets/aistudio/file_000000000b809211a60c629f38cca0d5_a37881ce.png',
+  leadInstructorImage: './assets/aistudio/file_000000000b809211a60c629f38cca0d5_a37881ce.png',
   phoneDisplay: '9421240290',
   phoneHref: 'tel:+919421240290',
   whatsappNumber: '919421240290',
@@ -58,8 +58,8 @@ export const STUDIO_INFO = {
     { label: 'Mon – Sat', time: '6:00 AM – 9:30 PM' },
     { label: 'Sunday', time: 'By Private Appointment' },
   ],
-  heroImage: '/src/assets/images/editorial_hero_dancer_1797927561752.jpg',
-  studioImage: '/src/assets/images/editorial_studio_space_1797927563999.jpg',
+  heroImage: './src/assets/images/editorial_hero_dancer_1797927561752.jpg',
+  studioImage: './src/assets/images/editorial_studio_space_1797927563999.jpg',
 };
 
 export const PROGRAM_CATEGORIES: ProgramCategory[] = [
@@ -81,7 +81,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['Groove architecture', 'Beat isolations', 'Footwork dynamics', 'Performance pieces'],
     intensity: 'Moderate – High',
     duration: '60 min',
-    image: '/src/assets/images/class_hiphop_1797848584242.jpg',
+    image: './src/assets/images/class_hiphop_1797848584242.jpg',
     imagePosition: 'object-[50%_24%]',
   },
   {
@@ -94,7 +94,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['Weight shifts & spirals', 'Floorwork transitions', 'Core suspension', 'Lyrical phrasing'],
     intensity: 'Moderate',
     duration: '60 min',
-    image: '/src/assets/images/class_contemporary_1797848585066.jpg',
+    image: './src/assets/images/class_contemporary_1797848585066.jpg',
     imagePosition: 'object-[50%_22%]',
   },
   {
@@ -107,7 +107,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['Rhythmic footwork', 'Traditional grace', 'Ensemble alignment', 'Stage stamina'],
     intensity: 'Moderate',
     duration: '60 min',
-    image: '/src/assets/images/dance_folk_1797855097910.jpg',
+    image: './src/assets/images/dance_folk_1797855097910.jpg',
     imagePosition: 'object-[50%_20%]',
   },
   {
@@ -120,7 +120,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['On-beat footwork', 'Turn mechanics', 'Partner connection', 'Social elegance'],
     intensity: 'Moderate',
     duration: '60 min',
-    image: '/src/assets/images/dance_salsa_1797855099295.jpg',
+    image: './src/assets/images/dance_salsa_1797855099295.jpg',
     imagePosition: 'object-[50%_18%]',
   },
   {
@@ -133,7 +133,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['Facial expression', 'Modern-classic fusion', 'Formation polish', 'Performance presence'],
     intensity: 'Moderate – High',
     duration: '60 min',
-    image: '/src/assets/images/class_bollywood_1797848583050.jpg',
+    image: './src/assets/images/class_bollywood_1797848583050.jpg',
     imagePosition: 'object-[50%_18%]',
   },
   {
@@ -146,7 +146,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['Precision beat hits', 'Power footwork', 'Dynamic stamina', 'Cinematic presence'],
     intensity: 'High',
     duration: '60 min',
-    image: '/src/assets/images/dance_tollywood_1797855098249.jpg',
+    image: './src/assets/images/dance_tollywood_1797855098249.jpg',
     imagePosition: 'object-[50%_20%]',
   },
   {
@@ -159,7 +159,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['Lyrical interpretation', 'Organic transitions', 'Breath-led motion', 'Personal signature'],
     intensity: 'Low – Moderate',
     duration: '60 min',
-    image: '/src/assets/images/class_freestyle_1797848584388.jpg',
+    image: './src/assets/images/class_freestyle_1797848584388.jpg',
     imagePosition: 'object-[50%_26%]',
   },
   // Fitness (5)
@@ -173,7 +173,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['Sustained cardio', 'Beat-synced steps', 'Agility & balance', 'Full-body toning'],
     intensity: 'Moderate',
     duration: '50 min',
-    image: '/src/assets/images/fitness_aerobics_1797855100516.jpg',
+    image: './src/assets/images/fitness_aerobics_1797855100516.jpg',
     imagePosition: 'object-[50%_22%]',
   },
   {
@@ -186,7 +186,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['Heart-rate zones', 'Athletic drills', 'Endurance blocks', 'Guided pacing'],
     intensity: 'High',
     duration: '50 min',
-    image: '/src/assets/images/fitness_cardio_1797855099644.jpg',
+    image: './src/assets/images/fitness_cardio_1797855099644.jpg',
     imagePosition: 'object-[50%_22%]',
   },
   {
@@ -199,7 +199,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['Timed HIIT rounds', 'Explosive power', 'Core resilience', 'Rapid conditioning'],
     intensity: 'Very High',
     duration: '45 min',
-    image: '/src/assets/images/fitness_tabata_1797855101105.jpg',
+    image: './src/assets/images/fitness_tabata_1797855101105.jpg',
     imagePosition: 'object-[50%_20%]',
   },
   {
@@ -212,7 +212,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['Easy choreography', 'Endurance grooves', 'Stress release', 'Community energy'],
     intensity: 'Moderate – High',
     duration: '55 min',
-    image: '/src/assets/images/class_dance_fitness_1797848584386.jpg',
+    image: './src/assets/images/class_dance_fitness_1797848584386.jpg',
     imagePosition: 'object-[50%_24%]',
   },
   {
@@ -225,7 +225,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['Strike mechanics', 'Footwork agility', 'Joint mobility', 'Deep cooldown'],
     intensity: 'High',
     duration: '60 min',
-    image: '/src/assets/images/fitness_boxing_stretching_1797855128902.jpg',
+    image: './src/assets/images/fitness_boxing_stretching_1797855128902.jpg',
     imagePosition: 'object-[50%_18%]',
   },
   // Mind & Body (4)
@@ -239,7 +239,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['Core integrity', 'Spinal articulation', 'Balanced strength', 'Graceful posture'],
     intensity: 'Low – Moderate',
     duration: '55 min',
-    image: '/src/assets/images/editorial_pilates_1797927563162.jpg',
+    image: './src/assets/images/editorial_pilates_1797927563162.jpg',
     imagePosition: 'object-[50%_35%]',
   },
   {
@@ -252,7 +252,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['Postural precision', 'Mobility & balance', 'Pranayama breath', 'Calm clarity'],
     intensity: 'Low – Moderate',
     duration: '60 min',
-    image: '/src/assets/images/fitness_yoga_1797855130326.jpg',
+    image: './src/assets/images/fitness_yoga_1797855130326.jpg',
     imagePosition: 'object-[50%_18%]',
   },
   {
@@ -265,7 +265,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['Silk balance', 'Spinal relief', 'Upper-body poise', 'Deep stretches'],
     intensity: 'Moderate',
     duration: '60 min',
-    image: '/src/assets/images/fitness_aerial_yoga_1797855129650.jpg',
+    image: './src/assets/images/fitness_aerial_yoga_1797855129650.jpg',
     imagePosition: 'object-[50%_35%]',
   },
   {
@@ -278,7 +278,7 @@ export const EDITORIAL_PROGRAMS: EditorialProgram[] = [
     focus: ['Breath awareness', 'Guided stillness', 'Stress recovery', 'Focused clarity'],
     intensity: 'Restorative',
     duration: '40 min',
-    image: '/src/assets/images/fitness_meditation_1797855130793.jpg',
+    image: './src/assets/images/fitness_meditation_1797855130793.jpg',
     imagePosition: 'object-[50%_26%]',
   },
 ];

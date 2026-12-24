@@ -44,7 +44,7 @@ export const ClassesSection = memo(function ClassesSection({
       className="bg-section-classes section-contain relative z-10 overflow-hidden py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 lg:px-10">
-        {/* ---------------- DANCE (All 7 Styles Visible Immediately) ---------------- */}
+        {/* ---------------- DANCE (Hip-Hop Uncropped Feature + 6 Balanced 4:3 Cards) ---------------- */}
         <div
           ref={danceHeaderReveal.ref}
           className={`reveal flex flex-col justify-between gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end ${
@@ -64,15 +64,29 @@ export const ClassesSection = memo(function ClassesSection({
           </p>
         </div>
 
-        {/* Balanced full-row photo grid: 1 col mobile, 2 cols tablet portrait (4+4), 3 cols tablet landscape (3+3+3), 4 cols desktop (4+4) */}
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
-          {DANCE_PROGRAMS.map((item, idx) => (
+        {/* Hip-Hop Featured Split Card (exact natural 4:3 framing — zero cropping) */}
+        {DANCE_PROGRAMS[0] && (
+          <FeaturedProgramCard
+            item={DANCE_PROGRAMS[0]}
+            category="Dance"
+            aspectClass="aspect-[4/3]"
+            imageSide="left"
+            onOpen={() =>
+              setSelectedProgram({
+                item: DANCE_PROGRAMS[0],
+                category: 'Dance',
+              })
+            }
+          />
+        )}
+
+        {/* Remaining 6 Dance Styles: 1 col mobile, 2 cols tablet (2+2+2), 3 cols laptop/desktop (3+3) — zero orphans */}
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+          {DANCE_PROGRAMS.slice(1).map((item, idx) => (
             <PhotoPosterCard
               key={item.id}
               item={item}
               category="Dance"
-              featured={idx === 0}
-              spanTabletWide={idx === DANCE_PROGRAMS.length - 1}
               delayMs={idx * 45}
               onOpen={() =>
                 setSelectedProgram({
@@ -84,7 +98,7 @@ export const ClassesSection = memo(function ClassesSection({
           ))}
         </div>
 
-        {/* ---------------- FITNESS (All 10 Programs Visible Immediately) ---------------- */}
+        {/* ---------------- FITNESS (Aerobics Feature + 8 Balanced Cards + Stretching Feature) ---------------- */}
         <div
           ref={fitnessHeaderReveal.ref}
           className={`reveal mt-16 flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:mt-20 md:flex-row md:items-end lg:mt-24 ${
@@ -104,14 +118,29 @@ export const ClassesSection = memo(function ClassesSection({
           </p>
         </div>
 
-        {/* Balanced full-row photo grid: 1 col mobile, 2 cols tablet portrait (6x2), 3 cols tablet landscape (4x3), 4 cols desktop (3x4) */}
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
-          {FITNESS_PROGRAMS.map((item, idx) => (
+        {/* Aerobics Featured Split Card (exact natural 4:3 framing — full bodies, raised hands & sneakers visible) */}
+        {FITNESS_PROGRAMS[0] && (
+          <FeaturedProgramCard
+            item={FITNESS_PROGRAMS[0]}
+            category="Fitness"
+            aspectClass="aspect-[4/3]"
+            imageSide="left"
+            onOpen={() =>
+              setSelectedProgram({
+                item: FITNESS_PROGRAMS[0],
+                category: 'Fitness',
+              })
+            }
+          />
+        )}
+
+        {/* Middle 8 Fitness Programs: 1 col mobile, 2 cols tablet (4x2), 4 cols desktop (2x4) — zero orphans */}
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4">
+          {FITNESS_PROGRAMS.slice(1, -1).map((item, idx) => (
             <PhotoPosterCard
               key={item.id}
               item={item}
               category="Fitness"
-              featured={idx === 0 || idx === FITNESS_PROGRAMS.length - 1}
               delayMs={idx * 40}
               onOpen={() =>
                 setSelectedProgram({
@@ -122,6 +151,23 @@ export const ClassesSection = memo(function ClassesSection({
             />
           ))}
         </div>
+
+        {/* Stretching Featured Split Card (exact natural 16:9 framing — full arm arch, face, leg & mat visible) */}
+        {FITNESS_PROGRAMS.length > 1 && (
+          <FeaturedProgramCard
+            item={FITNESS_PROGRAMS[FITNESS_PROGRAMS.length - 1]}
+            category="Fitness"
+            aspectClass="aspect-[16/9]"
+            imageSide="right"
+            className="mt-5"
+            onOpen={() =>
+              setSelectedProgram({
+                item: FITNESS_PROGRAMS[FITNESS_PROGRAMS.length - 1],
+                category: 'Fitness',
+              })
+            }
+          />
+        )}
       </div>
 
       {/* Rich Program Detail Modal — Portaled to document.body above the Navbar */}
@@ -236,11 +282,101 @@ export const ClassesSection = memo(function ClassesSection({
   );
 });
 
+interface FeaturedProgramCardProps {
+  item: ProgramItem;
+  category: 'Dance' | 'Fitness';
+  aspectClass: string;
+  imageSide: 'left' | 'right';
+  className?: string;
+  onOpen: () => void;
+}
+
+function FeaturedProgramCard({
+  item,
+  category,
+  aspectClass,
+  imageSide,
+  className = 'mt-7 sm:mt-8',
+  onOpen,
+}: FeaturedProgramCardProps) {
+  const { ref, isVisible } = useScrollReveal<HTMLButtonElement>({
+    threshold: 0.08,
+  });
+
+  const isRight = imageSide === 'right';
+
+  return (
+    <button
+      ref={ref}
+      type="button"
+      onClick={onOpen}
+      className={`reveal group studio-card grid w-full min-w-0 cursor-pointer grid-cols-1 overflow-hidden rounded-2xl border border-[#A76BFF]/35 text-left shadow-[0_20px_54px_rgba(12,5,28,0.6),0_0_32px_rgba(82,32,128,0.24)] transition-[opacity,transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#D34CFF]/75 hover:shadow-[0_26px_64px_rgba(12,5,28,0.72),0_0_42px_rgba(167,107,255,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D34CFF] md:grid-cols-12 ${className} ${
+        isVisible ? 'is-visible' : ''
+      }`}
+    >
+      {/* Full uncropped natural-aspect photograph */}
+      <div
+        className={`relative w-full min-w-0 overflow-hidden bg-[#120624] md:col-span-7 ${aspectClass} ${
+          isRight ? 'md:order-2' : 'md:order-1'
+        }`}
+      >
+        <img
+          src={item.image}
+          alt={`${item.name} — ${category} at STEP-N-RISE`}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        />
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-[#190A30]/55 via-transparent to-transparent ${
+            isRight
+              ? 'md:bg-gradient-to-l md:from-transparent md:to-[#190A30]/35'
+              : 'md:bg-gradient-to-r md:from-transparent md:to-[#190A30]/35'
+          }`}
+        />
+      </div>
+
+      {/* Editorial copy panel */}
+      <div
+        className={`flex min-w-0 flex-col justify-center p-5 sm:p-7 lg:p-9 md:col-span-5 ${
+          isRight ? 'md:order-1' : 'md:order-2'
+        }`}
+      >
+        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D34CFF]">
+          {category} · Featured Program
+        </p>
+        <h3 className="mt-1.5 font-display text-3xl font-bold uppercase leading-[0.98] tracking-[0.025em] text-white sm:text-4xl">
+          {item.name}
+        </h3>
+        <p className="mt-3 text-sm leading-relaxed text-[#DFD7F0]/90 sm:text-[15px]">
+          {item.description}
+        </p>
+
+        <ul className="mt-5 grid grid-cols-1 gap-2 border-t border-white/10 pt-4 text-xs text-[#E8E0F7] sm:grid-cols-2 sm:text-[13px] md:grid-cols-1 lg:grid-cols-2">
+          {item.focusAreas.map((focus) => (
+            <li key={focus} className="flex items-center gap-2 min-w-0">
+              <Check className="h-3.5 w-3.5 shrink-0 text-[#D34CFF]" />
+              <span className="truncate">{focus}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#E2C8FF] sm:text-sm">
+          <span>View {item.name} Details</span>
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-[#1B0C34]/75 text-white transition-[transform,border-color,background-color] duration-250 group-hover:translate-x-1 group-hover:border-[#D34CFF] group-hover:bg-[#A76BFF]">
+            <ArrowRight className="h-4 w-4" />
+          </span>
+        </div>
+      </div>
+    </button>
+  );
+}
+
 interface PhotoPosterCardProps {
   item: ProgramItem;
   category: 'Dance' | 'Fitness';
-  featured: boolean;
-  spanTabletWide?: boolean;
   delayMs: number;
   onOpen: () => void;
 }
@@ -248,8 +384,6 @@ interface PhotoPosterCardProps {
 function PhotoPosterCard({
   item,
   category,
-  featured,
-  spanTabletWide = false,
   delayMs,
   onOpen,
 }: PhotoPosterCardProps) {
@@ -257,34 +391,28 @@ function PhotoPosterCard({
     threshold: 0.06,
   });
 
-  const colSpanClass = featured
-    ? 'sm:col-span-2'
-    : spanTabletWide
-    ? 'lg:col-span-2 xl:col-span-1'
-    : '';
-
   return (
     <button
       ref={ref}
       type="button"
       onClick={onOpen}
       style={{ transitionDelay: isVisible ? '0ms' : `${delayMs}ms` }}
-      className={`reveal group relative block h-[225px] w-full min-w-0 overflow-hidden rounded-2xl border border-[#A76BFF]/30 bg-[#1B0C34] text-left shadow-[0_18px_48px_rgba(12,5,28,0.55),0_0_28px_rgba(82,32,128,0.22)] transition-[opacity,transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#D34CFF]/75 hover:shadow-[0_24px_56px_rgba(12,5,28,0.68),0_0_38px_rgba(167,107,255,0.38)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D34CFF] sm:h-[235px] lg:h-[240px] xl:h-[248px] ${colSpanClass} ${
+      className={`reveal group relative block aspect-[4/3] w-full min-w-0 overflow-hidden rounded-2xl border border-[#A76BFF]/30 bg-[#1B0C34] text-left shadow-[0_18px_48px_rgba(12,5,28,0.55),0_0_28px_rgba(82,32,128,0.22)] transition-[opacity,transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#D34CFF]/75 hover:shadow-[0_24px_56px_rgba(12,5,28,0.68),0_0_38px_rgba(167,107,255,0.38)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D34CFF] ${
         isVisible ? 'is-visible' : ''
       }`}
     >
-      {/* Full-bleed related realistic studio photograph behind the title */}
+      {/* Full-bleed related realistic studio photograph in exact 4:3 frame */}
       <img
         src={item.image}
         alt={`${item.name} — ${category} at STEP-N-RISE`}
         referrerPolicy="no-referrer"
         loading="lazy"
         decoding="async"
-        className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08] ${item.imagePosition}`}
+        className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07] ${item.imagePosition}`}
       />
 
       {/* Cinematic dark-purple readability gradient overlay */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120624]/95 via-[#1C0B36]/45 to-[#16082B]/18 transition-opacity duration-300 group-hover:via-[#24103D]/35" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120624]/95 via-[#1C0B36]/42 to-[#16082B]/14 transition-opacity duration-300 group-hover:via-[#24103D]/32" />
 
       {/* Subtle violet top-right lighting sheen */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#A76BFF]/14 via-transparent to-transparent opacity-70" />
@@ -295,13 +423,7 @@ function PhotoPosterCard({
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D34CFF]">
             {category}
           </p>
-          <h3
-            className={`mt-0.5 truncate font-display font-bold uppercase leading-[1.02] tracking-[0.025em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] ${
-              featured
-                ? 'text-2xl sm:text-3xl xl:text-[2.1rem]'
-                : 'text-xl sm:text-2xl xl:text-[1.5rem]'
-            }`}
-          >
+          <h3 className="mt-0.5 truncate font-display text-xl font-bold uppercase leading-[1.02] tracking-[0.025em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-2xl xl:text-[1.5rem]">
             {item.name}
           </h3>
           <p className="mt-1 line-clamp-1 text-xs text-[#DFD7F0]/90 sm:text-[13px]">

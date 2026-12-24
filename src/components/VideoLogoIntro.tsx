@@ -6,8 +6,8 @@ interface VideoLogoIntroProps {
   onComplete: () => void;
 }
 
-const VIDEO_SRC_DESKTOP = '/assets/aistudio/final_og_super_hd.mp4';
-const VIDEO_SRC_MOBILE = '/assets/aistudio/final_og_mobile.mp4';
+const VIDEO_SRC_DESKTOP = './assets/aistudio/final_og_super_hd.mp4';
+const VIDEO_SRC_MOBILE = './assets/aistudio/final_og_mobile.mp4';
 const EXIT_FADE_MS = 780;
 const AMBIENT_DRAW_INTERVAL_MS = 42; // ~24fps matching source video cadence
 const STALL_RECOVERY_MS = 18000;

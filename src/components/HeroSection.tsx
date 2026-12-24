@@ -8,9 +8,9 @@ interface HeroSectionProps {
   onJoinClick: () => void;
 }
 
-const HERO_VIDEO_DESKTOP = '/assets/aistudio/hero_dancer_ultrahd.mp4';
-const HERO_VIDEO_MOBILE = '/assets/aistudio/hero_dancer_mobile.mp4';
-const HERO_POSTER = '/assets/aistudio/hero_dancer_poster.jpg';
+const HERO_VIDEO_DESKTOP = './assets/aistudio/hero_dancer_ultrahd.mp4';
+const HERO_VIDEO_MOBILE = './assets/aistudio/hero_dancer_mobile.mp4';
+const HERO_POSTER = './assets/aistudio/hero_dancer_poster.jpg';
 
 function pickHeroVideoSource(): string {
   if (typeof window === 'undefined') return HERO_VIDEO_DESKTOP;

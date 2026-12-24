@@ -31,7 +31,7 @@ const ONLINE_PLANS: PlanCardData[] = [
     period: '/ month',
     cta: 'Join Online Fitness',
     icon: Dumbbell,
-    image: '/src/assets/images/fitness_cardio_1797855099644.jpg',
+    image: './src/assets/images/fitness_cardio_1797855099644.jpg',
     imagePosition: 'object-[50%_22%]',
     description:
       'High-energy live fitness training from the comfort of home with full workout guidance.',
@@ -53,7 +53,7 @@ const ONLINE_PLANS: PlanCardData[] = [
     cta: 'Join Online Dance',
     featured: true,
     icon: Music,
-    image: '/src/assets/images/dance_tollywood_1797855098249.jpg',
+    image: './src/assets/images/dance_tollywood_1797855098249.jpg',
     imagePosition: 'object-[50%_20%]',
     description:
       'Step-by-step live choreography across energetic, expressive, and cultural dance styles.',

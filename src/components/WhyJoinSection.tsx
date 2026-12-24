@@ -17,28 +17,28 @@ const BENEFITS = [
     title: 'Dance & Fitness Together',
     description:
       'Enjoy Zumba, Bollywood Dance, Aerobics, Tabata, Piloxing and Cardio.',
-    image: '/src/assets/images/why_dance_fitness_1797862348458.jpg',
+    image: './src/assets/images/why_dance_fitness_1797862348458.jpg',
     imagePosition: 'object-[50%_24%]',
   },
   {
     id: 'reduce-stress',
     title: 'Reduce Stress',
     description: 'Refresh your mind with music and movement.',
-    image: '/src/assets/images/why_reduce_stress_1797862348196.jpg',
+    image: './src/assets/images/why_reduce_stress_1797862348196.jpg',
     imagePosition: 'object-[50%_22%]',
   },
   {
     id: 'positive-environment',
     title: 'Positive Environment',
     description: 'Stay motivated and enjoy exercising together.',
-    image: '/src/assets/images/why_positive_env_1797862348776.jpg',
+    image: './src/assets/images/why_positive_env_1797862348776.jpg',
     imagePosition: 'object-[50%_25%]',
   },
   {
     id: 'professional-guidance',
     title: 'Professional Guidance',
     description: 'Get proper workout guidance and diet support.',
-    image: '/src/assets/images/why_pro_guidance_1797862349166.jpg',
+    image: './src/assets/images/why_pro_guidance_1797862349166.jpg',
     imagePosition: 'object-[50%_18%]',
   },
 ];
@@ -143,7 +143,7 @@ export function WhyJoinSection({ onJoinClick }: WhyJoinSectionProps) {
         >
           {/* Dedicated atmospheric purple spotlight stage backdrop */}
           <img
-            src="/src/assets/images/why_promise_stage_1797862348365.jpg"
+            src="./src/assets/images/why_promise_stage_1797862348365.jpg"
             alt=""
             loading="lazy"
             decoding="async"
